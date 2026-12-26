@@ -374,6 +374,16 @@ class PathOwnershipTests(unittest.TestCase):
         """A change to the builder pin or wrapper must test-build printing."""
         self.assertIn("just/bst.just", TARGETS["printing_paths"])
 
+    def test_brew_workflow_covers_the_shared_builder(self):
+        """A change to the builder pin or wrapper must test-build brew."""
+        workflow = yaml.safe_load(
+            (ROOT / ".github" / "workflows" / "brew-nspawn.yml").read_text()
+        )
+        triggers = workflow[True]
+        for event in ("push", "pull_request"):
+            with self.subTest(event=event):
+                self.assertIn("just/bst.just", triggers[event]["paths"])
+
     def test_printing_paths_cover_every_reachable_printing_element_and_asset(self):
         """Every element, local file, include, and patch reachable from the
         printing targets must match `printing_paths` so `just changed-targets`

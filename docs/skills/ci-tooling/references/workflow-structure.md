@@ -178,7 +178,7 @@ jobs](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-wor
 inspection for relevant PRs, plus two-architecture artifact and offline boot
 checks weekly/on demand. Its paths filter covers brew sources, the base stack,
 junctions, plugins, includes, patches, verification scripts/tests, project
-configuration, Justfile, and workflow; unrelated OCI-only edits skip it.
+configuration, `just/brew.just`, `just/bst.just`, and workflow; unrelated OCI-only edits skip it.
 Artifact inspection does not need a systemd host; the boot check requires
 systemd/root. See [nspawn-machine-image](../../nspawn-machine-image.md) for filter
 maintenance.
@@ -198,7 +198,7 @@ gate is scoped by path ownership declared in `elements/targets.json`:
 | Key | Meaning |
 |---|---|
 | `image_paths` | prefixes each image owns; touching one selects that image |
-| `shared_paths` | project-wide files (`project.conf`, `include/`, the FSDK junction, core `Justfile`, `build.yml`, `oci-images.yml`) — these select `canary_image` instead of all images; unrelated workflows and lane modules (`just/printing.just`, `just/brew.just`, `just/info.just`) do not trigger OCI builds |
+| `shared_paths` | project-wide files (`project.conf`, `include/`, the FSDK junction, core `Justfile`, `just/bst.just`, `build.yml`, `oci-images.yml`) — these select `canary_image` instead of all images; unrelated workflows and lane modules (`just/printing.just`, `just/brew.just`, `just/info.just`) do not trigger OCI builds |
 | `canary_image` | the image every other image is carved from (`base`) |
 | `printing_paths` | selects the shared printing runtime layer + opt-in printing stacks build and smoke test |
 
